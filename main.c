@@ -1,46 +1,33 @@
 #include <stdio.h>
 
+float celsius_to_fahrenheit(float celsius)
+{
+    return (celsius * 1.8 + 32);
+}
+
+void check_temperature(float celsius)
+{
+    if (celsius <= 30)
+    {
+        printf("Normal temperature.\n");
+    }
+    else if (celsius > 30 && celsius <= 50)
+    {
+        printf("Warning temperature.\n");
+    }
+    else if (celsius > 50)
+    {
+        printf("Critical temperature.\n");
+    }
+}
+
 int main(void)
 {
-    int i = 0;
-    float temperature[10];
-    float celsius;
-    float sum = 0;
-    float average = 0;
-    float min = 0;
-    float max = 0;
-
-    for (i = 0; i<10; i++)
-    {
-        printf("What is the temperature in Celsius Degrees?:\n");
-        scanf("%f", &celsius);
-        temperature[i] = celsius;
-        sum = sum + celsius;
-        if (i == 0)
-        {
-            min = temperature[0];
-            max = temperature[0];
-        }
-        else 
-        {
-            if (celsius < min)
-            {
-                min = celsius;
-            }
-            if (celsius > max)
-            {
-                max = celsius;
-            }   
-        } 
-    }
-    for (i = 0; i<10; i++)
-    {
-        printf("Temperature = %.2f\n", temperature[i]);
-    }
-    average = sum / (i);
-    printf("Soma = %.2f\n", sum);
-    printf("Media = %.2f\n", average);
-    printf("Maximo = %.2f\n", max);
-    printf("Minimo = %.2f\n", min);
+    printf("25.00 C = %.2f F.\n", celsius_to_fahrenheit(25.00));
+    check_temperature(25.00);
+    printf("35.00 C = %.2f F.\n", celsius_to_fahrenheit(35.00));
+    check_temperature(35.00);
+    printf("55.00 C = %.2f F.\n", celsius_to_fahrenheit(55.00));
+    check_temperature(55.00);
     return 0;
 }
