@@ -10,6 +10,7 @@ int main (void)
         //ptr++;
         *(ptr+i)+=10;
         printf("Index %d = %d\n",i,values[i]);
+        printf("Index %d = Adress %p\n",i,ptr+i);
     }
     return 0;
 }
